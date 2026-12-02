@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Dispos CIS</title>
+<meta name="theme-color" content="#b71c1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dispos CIS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<style>
+  html,body{margin:0;height:100%;background:#7f0000}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f3f1ee}
+  #msg{font:16px -apple-system,Segoe UI,Roboto,sans-serif;color:#fff;text-align:center;padding:40px 24px}
+</style>
+</head>
+<body>
+<div id="msg"></div>
+<script>
+// ⬇⬇ À REMPLACER : l'URL « Application Web » de votre déploiement Apps Script (se termine par /exec)
+var APPLI = 'https://script.google.com/macros/s/AKfycbzA2c6xAAk7GUzWk4yt70cWOK24_MWsv1OWiThG1XkEPfFnx_81tS8d7qzTPlp1Y4-ACQ/exec';
+
+// Lanceur : donne une icône à l'application sur l'écran d'accueil et ouvre l'appli Apps Script en plein écran.
+// Le lien personnel de l'agent (?t=…) est mémorisé sur le téléphone pour les ouvertures suivantes.
+(function () {
+  var t = new URLSearchParams(location.search).get('t') || '';
+  try { if (t) localStorage.setItem('jeton', t); else t = localStorage.getItem('jeton') || ''; } catch (e) { }
+  if (!t) {
+    document.getElementById('msg').innerHTML = '<div style="font-size:48px">🚒</div><p>Ouvrez cette page depuis <b>votre lien personnel</b> reçu par message, puis ajoutez-la à l’écran d’accueil.</p>';
+    return;
+  }
+  // Garde le jeton dans l'adresse : l'icône de l'écran d'accueil reprend cette adresse
+  if (!location.search) history.replaceState(null, '', '?t=' + encodeURIComponent(t));
+  var f = document.createElement('iframe');
+  f.src = APPLI + '?t=' + encodeURIComponent(t);
+  f.allow = 'clipboard-write';
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
